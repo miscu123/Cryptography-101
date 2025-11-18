@@ -1,0 +1,28 @@
+Avem alfabetul de 26 de litere: A -> Z
+				0 -> 25
+A B C D E F G H I J K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 
+
+Avem cele 4 componente ale algoritmului: P, C, k, e, d.
+P -> mesajul care trebuie criptat
+C -> mesajul ce rezulta din criptarea lui P
+k -> cheia cu ajutorul careia se va cripta P (in cazul nostrum numar)
+e -> functia de criptare
+d -> functia de decriptare
+
+1. Introducem P
+2. Introducem k 
+
+Criptare:
+1. Luam rand pe rand literele din P 
+Practic -> C[i] = P[i] + k;
+Deci daca (exemplu): 
+P[i] = A ==> P[i] = 0
+k = 14 
+==> C[i] = 0 + 14 = 14 = O
+2. Continuam pana parcurgem tot 4 si criptam in C
+
+Decriptare --> acelasi lucru ca la criptare doar ca din C facem P scazand k
+
+NOTE: Pentru a nu obtine caractere neprintabile si a nu avea erori in cod, dupa ce adunam/scadem cu k, facem modulo 26 pentru a ramane in interval (0-25)
+OBS: Se poate folosi brute force cu usurinta pentru a sparge criptarea, parcurgand fiecare cheie (0-25)

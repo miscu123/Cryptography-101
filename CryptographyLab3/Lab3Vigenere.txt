@@ -1,0 +1,43 @@
+Avem alfabetul de 26 de litere: A -> Z
+				0 -> 25
+A B C D E F G H I J K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+
+Algoritmul Vigenère contine ca de obicei P C k e d. 
+In acest algoritm k este formata dintr-un string. Apoi cu ajutorul acestui string se va
+forma matricea cu care se va compune mesajul C.
+
+Pasii de rezolvare:
+1. Introducem P
+2. Introducem k
+
+Criptarea: 
+1. Se formeaza matricea m astfel:
+k = SMART ==>
+  0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+0 S T U V W X Y Z A B C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R   
+1 M N O P Q R S T U V ....
+2 A....
+3 R....
+4 T....
+Dupa cum observant prima coloana a matricii va fii intotdeauna compusa din cheie.
+Dimensiunile matricii: 
+rows --> length(k)
+cols --> 26
+
+2. Dupa formarea matricii e poate incepe criptarea prin parcurgerea char by char a lui P pentru a obtine C astfel:
+C[i] = matrix[count][P[i]]
+count reprezinta un numar intre 0-length(k), deci maximul lui count poate fi numarul de rows
+se va lua coordonata din matrice de la count si P[i] si se cripteaza
+
+Decriptarea:
+Se procedeaza asemanator. Parcurgem C, iar pentru fiecare C[i], cautam in matrice caracterul corespunzator 
+D[i] = find(C[i], matrix, count, col);
+find reprezinta functia de gasire a caracterului ce va fii bagat in D
+matrix e matricea in care se cauta 
+count este randul pe care se va cauta
+cols este numarul de coloane pe care se va cauta 
+
+ex: D[i] = find(C, matrix, 2, 26);
+deci in acest exemplu cautarea lui C se va face pe randul 2.
+D[i] = 2 = C;

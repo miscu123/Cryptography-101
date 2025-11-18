@@ -1,0 +1,25 @@
+Avem alfabetul de 26 de litere: A -> Z
+				0 -> 25
+A B C D E F G H I J K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+
+Algoritmul Afin se rezolva astfel:
+Avem ca de obicei P C k e d
+1. Se introduce P 
+2. Se introduce k (de data aceasta este o pereche de numere ex a, b cu prop ca 'a' este prim cu 26 --> gcd == 1)
+
+Criptarea:
+Luam pe rand fiecare caracter din P, il inmultim cu a si adunam b, iar rezultatul modulo 26 pentru a ramane in interval.
+ex P = C, a = 3, b = 9: 
+C[i] = (a * P[i] + b) mod 26;
+C[i] = 3 * 2 + 9 = 15 mod 26 = 15 = P;
+Se continua si se cripteaza astfel tot sirul P.
+
+Decriptarea:
+Se parcurge sirul C si se rezolva asemanator cu criptarea lui P.
+Diferit--> in loc sa adunam cu b vom scadea cu b.
+D[i] = (a * C[i] - b) mod 26;
+D[i] = (3 * 15 - 9) mod 26 = ...;
+
+NOTE: a TREBUIE sa fie prim cu 26.
+OBS: Se poate face brute force si la acest algoritm prin iterarea prin fiecare pereche a,b.
