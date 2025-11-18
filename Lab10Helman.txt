@@ -1,0 +1,21 @@
+Avem alfabetul de 26 de litere: A -> Z
+				0 -> 25
+A B C D E F G H I J K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+
+Algoritmul Helman e stabilire cheie concreta de sesiune. 
+Utilizat in retelele publice.
+
+Luam un seed notat I care este secret ca A sa comunice cu B fara sa intervina E.
+A alege un numar pseudo aleator a.
+Luam pe I si il ridicam la puterea a -> ai1 care este trimis la B.
+B alege si el un numar pseudo aleator b.
+Luam pe I si il ridicam la puterea lui b -> bi1 care este trimis la A.
+
+Ca sa ajungem la aceeasi cheie:
+Luam (bi1)^a = (I^b)^a = I^(b*a) = k.
+Luam (ai1)^b = (I^a)^b = I^(a*b) = k.
+
+Acum A si B pot comunica, cu aceeasi cheie k. Dupa un timp cheia se va regenera. 
+
+NOTE: De la aceasta metoda a aparut metoda 'man in the middle'.

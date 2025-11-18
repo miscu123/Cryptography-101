@@ -1,0 +1,24 @@
+Avem alfabetul de 26 de litere: A -> Z
+				0 -> 25
+A B C D E F G H I J K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+
+Algoritmul lui Vernam contine urmatoarele: P C k e d
+In acest algoritm, k este generat aleator si are o lungime = sau mai mare cu P,
+folosita pentru o singura criptare --> one time pad.
+
+1. Introducem P
+2. Generam random k 
+
+Criptarea:
+Criptarea in acest algoritm se va face folosindune de valoarea caracterelor din ASCII XOR k
+C[i] = P[i] XOR k[i].
+Luam valoarea P[i] in ASCII 
+ex: C[i] = C XOR B = 1 = B
+
+Decriptarea:
+Identica cu criptarea, deoarece operatia XOR este reversibila
+D[i] = C[i] XOR k[i]
+
+NOTE: Cheia este generata aleator, dar printr-un algoritm safe, ce nu se poate sparge
+OBS: Astfel, brute force-ul pentru acest algoritm devine aproape imposibil

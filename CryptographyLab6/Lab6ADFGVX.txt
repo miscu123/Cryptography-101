@@ -1,0 +1,51 @@
+Avem alfabetul de 26 de litere: A -> Z
+				0 -> 25
+A B C D E F G H I J K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+
+Acest algoritm se numeste astfel deoarece acesta contine doar literele
+A D F G V X, litere ce au sunete diferite fata de celalalte in codul morse.
+Acest algoritm contine P C k e d.
+In acest caz, k este format din un sir.
+Cu ajutoru ADFGVX formam o matrice. Matricea va fii de 7x7. Aceasta va fii formata din litere in pozitii random 
+(toate literele o singura data), iar cand se termina se vor adauga numere.
+ex:
+  A D F G V X
+A T L C 5 Q E
+D 9 A U B V M
+F 6 O K Z J 7
+G X H D P 3 4
+V Y 1 W N F 8
+X I G 2 S 10 R
+
+Rezolvarea algoritmului:
+1. Introducem P
+2. Introducem k
+
+Criptarea:
+Se citesc linear caracterele lui P si se formeaza C folosind matricea.
+ex:
+P[i] = G ==> C[i] = linia si coloanele unde se gaseste P[i] in matrice.
+In acest caz, P[i] se gaseste pe linia X, coloanal D ==> C[i] = XD.
+Astfel presupunem a avem un sir initial C = XDFDGDFDDXAX
+Formam o matrice astfel (presupunem k = CIPHER):
+0 3 4 2 1 5 -- index la cheie in ordine alfabetica
+C I P H E R
+X D F D G D
+F D D X A X
+Matricea formata o parcurgem alfabetic dupa cheie ==> C devine = XFGADXDDFDDX
+
+Decriptare:
+C I P H E R
+X D F D G D
+F D D X A X
+De data asta nu mai luam pe coloanal, luam in ordine, deci D = XDFDGDFDDXAX
+Acum grupam in 2 cate 2 literele XD / FD / GD / FD / DX / AX
+Ca sa aflam D, luam pe perechi, randul la prima litera si coloanal la a doua litera
+==> D[i] = randul lui X si col lui D ==> D[i] = matrix[6, 2] = G.
+Continuam astfel pentru tot sirul. 
+
+
+
+
+

@@ -1,0 +1,35 @@
+Avem alfabetul de 26 de litere: A -> Z
+				0 -> 25
+A B C D E F G H I J K  L  M  N  O  P  Q  R  S  T  U  V  W  X  Y  Z
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+
+Algoritmul presupune P C k e d. 
+k - presupune un string cu ajutorul careia se formeaza matricea de criptare
+ex: TABLA
+Daca vreun caracter se repeta , acesta nu se va introduce de 2 ori in matrice.
+Matricea trebuie sa contina fiecare caracter din alfabet. Daca k contine I, atunci matricea nu va contine J, 
+altfel, matricea va avea ori I ori J.
+  0 1 2 3 4
+0 T A B L C
+1 D E F G H
+2 I K M N O
+3 P Q R S U
+4 V W X Y Z
+
+Daca mesajul ce trebuie criptat, P, este de lungime impara, atunci se va adauga la final o litera (X).
+
+Criptarea:
+Se ia mesajul P 2 cate 2 elemente.
+C[01] = P[01] = MA. MA in matrice formeaza 2 colturi ale unui dreptunghi. Se vor lua cele 2 colturi ramase pentru a obtine C[01] = KB.
+- Daca cele 2 caractere se afla pe linii si coloane diferite, aplicam regula de mai sus.
+- Daca cele 2 caractere se afla pe aceeasi coloana, vom lua litera de sub fiecare.
+- Daca cele 2 caractere se afla pe aceeasi linie, vom lua litera din dreapta fiecareia.
+- Daca 2 litere sunt la fel, se alege litera de jos si cea din dreapta.
+C[23] = P[23] = IN -> KO
+Se continua criptarea astfel pentru toate perechile pana la finalul lui P.
+
+Decriptarea:
+Se face la fel ca si criptarea, pe perechi, dar regulile sunt inversate astfel:
+- Daca cele 2 caractere se afla pe aceeasi coloana, vom lua litera de deasupra fiecareia.
+- Daca cele 2 caractere se afla pe aceeasi linie, vom lua litera din stanga fiecareia.
+- Daca 2 litere sunt la fel, se alege litera de sus si cea din stanga.
